@@ -374,6 +374,15 @@
 
 /* 悬停时标题被「划重点」—— 规则见上方 .mark-hover */
 
+/* 项目卡片（ProjectCard.vue）多一条要求：同一行的两张卡片等高，
+   底部「仓库 / 在线看」那行要贴在底边。
+   上面的 .post-card 写死了 display: block，而且不在 @layer 里
+   （优先级压过 Tailwind 的 flex 工具类），所以这里补一条纵向 flex。 */
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
 /* ── 导航 ─────────────────────────────────────── */
 .nav-link {
   /* 横向内边距在窄屏上很贵：导航总宽直接决定站名会不会被挤掉。0.5rem 够用。 */

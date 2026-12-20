@@ -24,12 +24,18 @@ const { site } = useAppConfig()
         <NuxtLink to="/" class="nav-link">目录</NuxtLink>
         <NuxtLink to="/search" class="nav-link">搜索</NuxtLink>
         <NuxtLink to="/about" class="nav-link">关于</NuxtLink>
+        <NuxtLink to="/projects" class="nav-link">
+          <!-- 窄屏放不下六个字：375px 下它会把站名挤成 0 宽。小屏只写「项目」，
+               sm 以上恢复全称。 -->
+          <span class="sm:hidden">项目</span>
+          <span class="hidden sm:inline">个人项目合集</span>
+        </NuxtLink>
         <a
           v-if="site.github"
           :href="site.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn ml-1 sm:ml-2"
+          class="icon-btn ml-1 hidden sm:ml-2 sm:grid"
           aria-label="GitHub"
         >
           <Github :size="16" :stroke-width="1.75" />

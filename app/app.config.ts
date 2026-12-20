@@ -15,7 +15,7 @@ export default defineAppConfig({
     /** 可选：更新时间，留空则不显示 */
     nowUpdated: '',
 
-    github:'https://github.com/yoruniubi'
+    github:'https://github.com/yoruniubi',
   },
 
   /**
@@ -26,4 +26,39 @@ export default defineAppConfig({
    */
   categories: ['学习笔记', '开发折腾', '生活随想'],
   uncategorized: '未分类',
+  projects: {
+    /** GitHub 用户名：仓库列表从 https://api.github.com/users/<user>/repos 拉 */
+    user: 'yoruniubi',
+
+    /** 眉标（小字） */
+    eyebrow: '个人项目合集',
+
+    /** 页面大标题 */
+    title: '写过的东西，都摆在这里',
+
+    /** 标题下面那段话 */
+    intro: '从 Godot 小游戏到 Agent 工具、桌面软件、浏览器插件。能在线试的都给了链接，其余的都在仓库里。',
+
+    /**
+     * 置顶顺序（写仓库名）：列在这里的按这个顺序排前面，
+     * 其余的自动按 star 数排。想调整顺序就改这一行。
+     */
+    featured: [
+      'knowvori',
+      'mo_yu_pai_xia',
+      'Symbix',
+      'Horiquest',
+      'Soniflow',
+      'OwnNeuro',
+      'CardGenius',
+      'Heart_Umbrella',
+      'Video2MD',
+    ],
+
+    /** 不想在这个页面上出现的仓库（个人主页仓库、博客本体） */
+    hidden: ['yoruniubi', 'yoruniubi.github.io'],
+
+    /** fork 过来的仓库默认不显示，想看就改成 true */
+    includeForks: false,
+  },
 })

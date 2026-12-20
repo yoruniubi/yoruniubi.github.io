@@ -464,6 +464,32 @@ experimental: { payloadExtraction: false }
 
 ---
 
+### 6.11 项目合集页（`pages/projects.vue`）
+
+这是全站唯一一页「内容不在 `content/` 里」的页面 —— 仓库列表来自 GitHub。
+
+- **数据怎么来**：`server/api/projects.json.get.ts` 在**构建时**拉一次
+  `api.github.com/users/<user>/repos`，写进预渲染的静态 JSON（`/api/projects.json`）。
+  构建阶段抓不到（没网 / 被限流）**不报错**：返回 `ok: false`，页面在浏览器里再试一次，
+  两次都空就退化成「暂时没拿到…直接去 GitHub 看」。GitHub 抽风不该让博客构建挂掉。
+- **过滤与排序在 `app/utils/projects.ts` 里**（`pickRepos()`），服务端与浏览器端共用一份：
+  fork 默认不要、`hidden` 里的不要（个人主页仓库、博客本体）、`featured` 里列过的按列表顺序
+  排前面 → 其余按 star → 再按最近提交。
+- **卡片用 `.post-card` + `.project-card`**：前者给玻璃 hover（跟首页文章卡片完全一致），
+  后者只补一条 `display: flex` —— `.post-card` 里写死了 `display: block`，而且不在 `@layer` 里，
+  优先级压过 Tailwind 的 `flex` 工具类，所以只能另起一个类。目的是让同一行两张卡片等高、
+  底部「仓库 / 在线看」那行贴底。
+- **标题就是仓库链接，整张卡片只有一个主链接**：右下角再给两个小链接（`github.com/user/name`
+  和「在线看」，有 homepage 才出现）。没有「点了不知道去哪」的卡片。
+- **语言不染色**：GitHub 的语言色是一整套外部颜色，会破坏「全站只有一个强调色」。
+  语言、star 数、最近提交全部走无彩色的 `.label`。
+- **导航上这个链接在窄屏叫「项目」**：六个字在 375px 下会把站名挤成 0 宽（实测过），
+  所以 `<span class="sm:hidden">项目</span>` + `<span class="hidden sm:inline">个人项目合集</span>`；
+  同一个断点以下 GitHub 图标按钮也隐藏（页脚里还有一份），
+  这两步加起来刚好把 375px 的溢出从 13px 收到 0，站名回到 87px。
+
+---
+
 ## 7. 动效
 
 | 场景 | 行为 | 时长 |

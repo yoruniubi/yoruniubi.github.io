@@ -274,7 +274,7 @@ https://github.com/yoruniubi/yoruniubi.github.io/new/main/content/blogs/
 | 每页左下角那个 Live2D 小人（含手机端不放它的宽度阀值） | `app/plugins/live2d.client.ts` |
 | 顶部导航 | `app/components/AppHeader.vue` |
 | 关于页 | `content/about.md` |
-
+| 项目介绍页 | 'pages'
 字号那张表在 `main.css` 的 `@theme static` 里，全站文字都从那里取值：
 
 ```css
